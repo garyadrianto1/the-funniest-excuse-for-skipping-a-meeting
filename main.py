@@ -1,0 +1,12 @@
+import os
+
+LINE = "I asked my agent to attend. It read the agenda, declined on my behalf, and sent the organizer a calendar invite titled 'Why?'"
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "."
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+if __name__ == "__main__":
+    main()
